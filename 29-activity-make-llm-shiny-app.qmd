@@ -53,7 +53,7 @@ Also download [call_claude_AIMECON26.R](downloads/call_claude_AIMECON26.R){downl
 shiny::runApp("sab_test.R")
 ```
 
-The app uses local workshop data when available; otherwise, it downloads the supplied science and writing objectives and the PLD and feedback guidance from the workshop's GitHub repository at startup. An internet connection is required for API calls. The helper currently defaults to `claude-sonnet-5` with `effort = "low"`; the app supplies step-specific output limits. These API settings are separate from the chatbot settings used for the original build.[^shiny-app-currency]
+The app uses local workshop data when available; otherwise, it downloads the supplied science and writing objectives and the PLD and feedback guidance from the workshop's GitHub repository at startup. An internet connection is required for API calls. The helper currently defaults to `claude-sonnet-5-5` with `effort = "low"`; the app supplies step-specific output limits. These API settings are separate from the chatbot settings used for the original build.[^shiny-app-currency]
 
 ## Inspect One Complete Workflow
 

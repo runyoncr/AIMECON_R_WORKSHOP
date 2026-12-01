@@ -29,7 +29,7 @@ library(jsonlite)
 
 When you run the chunk below, a popup window will appear asking for your Anthropic API key. Paste your key into the box and click OK. Your key will be stored securely for this R session only — it is never saved to disk.
 
-If you do not yet have an API key, you can create one at [console.anthropic.com](https://console.anthropic.com) under **API Keys**. You won't need many credits for the workshop - $5 should suffice.
+If you do not yet have an API key, you can create one at [console.anthropic.com](https://console.anthropic.com) under **API Keys**. The function defaults to Claude Sonnet 5.5 with low effort to reduce token usage. Costs still depend on the length and number of requests; low effort does not guarantee that credits will last. Monitor your balance and check whether [auto-reload](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage) is enabled.
 
 ```{r api-key}
 Sys.setenv(ANTHROPIC_API_KEY = rstudioapi::askForSecret("Anthropic API Key"))
@@ -43,7 +43,7 @@ Run the chunk below to load the function we will be using throughout the worksho
 
 ```{r call-claude-function}
 call_claude <- function(prompt,
-                        model = "claude-sonnet-5",
+                        model = "claude-sonnet-5-5",
                         system = NULL,
                         max_tokens = 4096,
                         effort = "low") {
@@ -55,10 +55,8 @@ call_claude <- function(prompt,
   messages <- list(list(role = "user", content = prompt))
   
   # Build request body
-  # Note: temperature/top_k/top_p are deprecated for models released after
-  # Claude Opus 4.6 (incl. claude-sonnet-5) and will cause a 400 error if set
-  # to anything other than their defaults, so they are intentionally omitted.
-  # Use `effort` (low/medium/high/xhigh/max) to control response behavior instead.
+  # Sonnet 5.5 rejects temperature, top_k, and top_p, so they are omitted.
+  # Effort controls token usage; max_tokens limits thinking and response tokens.
   request_body <- list(
     model = model,
     messages = messages,
@@ -74,7 +72,7 @@ call_claude <- function(prompt,
   # Set up headers
   headers <- add_headers(
     "x-api-key" = api_key,
-    "anthropic-version" = "2023-06-01",
+    "anthropic-version" = "2026-10-21",
     "content-type" = "application/json"
   )
   
@@ -92,8 +90,19 @@ call_claude <- function(prompt,
   }
   
   # Parse response and extract text content
-  result <- fromJSON(content(response, "text", encoding = "UTF-8"))
-  return(result$content$text)
+  result <- fromJSON(content(response, "text", encoding = "UTF-8"),
+                     simplifyVector = FALSE)
+  if (identical(result$stop_reason, "max_tokens")) {
+    warning("The response reached max_tokens and may be incomplete.")
+  }
+  text_blocks <- Filter(function(block) identical(block$type, "text"),
+                        result$content)
+  if (length(text_blocks) == 0) {
+    stop("The API returned no text response. Stop reason: ",
+         if (is.null(result$stop_reason)) "unknown" else result$stop_reason)
+  }
+  paste(vapply(text_blocks, function(block) block$text, character(1)),
+        collapse = "")
   
 }
 ```

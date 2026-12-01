@@ -4,7 +4,7 @@ library(officer)
 
 call_claude_doc <- function(prompt,
                             file_path,
-                            model = "claude-sonnet-5",
+                            model = "claude-sonnet-5-5",
                             system = NULL,
                             max_tokens = 4096,
                             effort = "low") {
@@ -113,7 +113,7 @@ call_claude_doc <- function(prompt,
   response <- httr2::request("https://api.anthropic.com/v1/messages") |>
     httr2::req_headers(
       "x-api-key" = api_key,
-      "anthropic-version" = "2023-06-01"
+      "anthropic-version" = "2026-10-21"
     ) |>
     httr2::req_body_json(request_body) |>
     httr2::req_error(body = function(resp) {
@@ -130,12 +130,17 @@ call_claude_doc <- function(prompt,
     httr2::req_perform()
   
   result <- httr2::resp_body_json(response, simplifyVector = FALSE)
-  text_blocks <- vapply(
-    result$content,
-    function(block) if (identical(block$type, "text")) block$text else "",
-    character(1)
-  )
-  paste(text_blocks[text_blocks != ""], collapse = "")
+  if (identical(result$stop_reason, "max_tokens")) {
+    warning("The response reached max_tokens and may be incomplete.")
+  }
+  text_blocks <- Filter(function(block) identical(block$type, "text"),
+                        result$content)
+  if (length(text_blocks) == 0) {
+    stop("The API returned no text response. Stop reason: ",
+         if (is.null(result$stop_reason)) "unknown" else result$stop_reason)
+  }
+  paste(vapply(text_blocks, function(block) block$text, character(1)),
+        collapse = "")
   
 }
 

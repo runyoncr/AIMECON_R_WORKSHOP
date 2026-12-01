@@ -52,8 +52,7 @@ What follows can _mostly_ be generalized to working with other models, with some
 
 ## Quick Start
 
-The easiest way to start a conversation is just to use the default settings for a model. 
-For the purposes of demonstration in our workshop, there's no need to change it, but you can find all of those details at the `ellmer` website.
+The easiest way to start a conversation is to choose a model and create a chat. We'll also set low reasoning effort and an output limit to match the workshop helper; you can find more settings at the `ellmer` website.
 You can see what Anthropic models are available with the following:
 
 ```{r anthropic available, warning = FALSE}
@@ -77,11 +76,12 @@ api_key <- Sys.getenv("ANTHROPIC_API_KEY")
 # Prompts the User to enter their API key; flip for workshop
 # Sys.setenv(ANTHROPIC_API_KEY = rstudioapi::askForSecret("Anthropic API Key"))
 
-# The workshop uses Claude Sonnet 5 for this conversation.
+# The workshop uses Claude Sonnet 5.5 for this conversation.
 # I've included a system prompt, which we'll discuss below.
 chat <- chat_anthropic(
   system_prompt = "You explain things concisely, focusing on only the most significant parts of the response.",
-  model = "claude-sonnet-5")
+  model = "claude-sonnet-5-5",
+  params = params(reasoning_effort = "low", max_tokens = 4096))
 
 ```
 

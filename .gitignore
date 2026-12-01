@@ -40,6 +40,7 @@ cut-07c-shiny-resources.qmd
 cut-07d-legal-info.qmd
 AIMECON_R_Participants.xlsx
 quickpaste_output.qmd
+JMU_PSYC604_Setup.Rmd
 
 # Example code in package build process
 *-Ex.R

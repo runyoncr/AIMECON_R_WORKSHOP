@@ -162,7 +162,7 @@ create_batch_requests <- function(essays_df) {
     list(
       custom_id = paste0("essay_", essays_df$id[i]),
       params = list(
-        model         = "claude-sonnet-5",
+        model         = "claude-sonnet-5-5",
         max_tokens    = 4096,
         output_config = list(effort = "low"),
         messages      = list(
@@ -207,7 +207,7 @@ submit_batch <- function(jsonl_file) {
   result <- request("https://api.anthropic.com/v1/messages/batches") |>
     req_headers(
       "x-api-key"         = Sys.getenv("ANTHROPIC_API_KEY"),
-      "anthropic-version" = "2023-06-01"
+      "anthropic-version" = "2026-10-21"
     ) |>
     req_body_json(list(requests = requests_list)) |>
     req_error(body = function(resp) resp_body_json(resp)$error$message) |>
@@ -233,7 +233,7 @@ check_batch_status <- function(batch_id) {
     req_url_path_append(batch_id) |>
     req_headers(
       "x-api-key"         = Sys.getenv("ANTHROPIC_API_KEY"),
-      "anthropic-version" = "2023-06-01"
+      "anthropic-version" = "2026-10-21"
     ) |>
     req_error(body = function(resp) resp_body_json(resp)$error$message) |>
     req_perform() |>
@@ -279,7 +279,7 @@ get_batch_results <- function(batch_id) {
     req_url_path_append(batch_id, "results") |>
     req_headers(
       "x-api-key"         = Sys.getenv("ANTHROPIC_API_KEY"),
-      "anthropic-version" = "2023-06-01"
+      "anthropic-version" = "2026-10-21"
     ) |>
     req_error(body = function(resp) resp_body_json(resp)$error$message) |>
     req_perform() |>
@@ -354,6 +354,8 @@ comparison <- loop_scores |>
     by = "essay_id"
   )
 
+# The saved comparison below is an earlier example, not the current run.
+# Comment out the load to inspect your newly computed comparison instead.
 # save(comparison, file = "data/loop-vs-batch-comparison.RData")
 load(url("https://raw.githubusercontent.com/runyoncr/AIMECON_R_WORKSHOP/main/data/loop-vs-batch-comparison.RData"))
 
@@ -368,7 +370,7 @@ datatable(comparison |> mutate(across(where(is.numeric), ~ round(.x, 2))),
 
 The loop and batch runs above each scored each essay once. That's appropriate for production scoring, but as measurement professionals you'll rightly ask: how stable are those scores? What happens when we keep the prompt, model, and settings fixed and ask again?
 
-We'll use Claude Sonnet 5 at `effort = "low"`, matching the workshop helper. Effort governs how much reasoning the model spends; it is not a replacement for the sampling control discussed in [Temperature](08-gen-ai-parameters.qmd#sec-temperature). Repeated calls can still produce different scores, so we'll measure what actually happens rather than predict it.
+We'll use Claude Sonnet 5.5 at `effort = "low"`, matching the workshop helper. Effort governs how much reasoning the model spends; it is not a replacement for the sampling control discussed in [Temperature](08-gen-ai-parameters.qmd#sec-temperature). Repeated calls can still produce different scores, so we'll measure what actually happens rather than predict it.
 
 Batch processing makes a multi-rep study more economical, though it still incurs charges and may take time. The following code prepares 20 calls per essay in a single batch. Check the printed request count before submitting it.
 
@@ -379,7 +381,7 @@ create_multi_rep_requests <- function(essays_df, n_reps = 20) {
 
   for (i in seq_len(nrow(essays_df))) {
     params <- list(
-      model         = "claude-sonnet-5",
+      model         = "claude-sonnet-5-5",
       max_tokens    = 4096,
       output_config = list(effort = "low"),
       messages      = list(list(role = "user", content = essays_df$scoring_prompt[i]))

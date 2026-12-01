@@ -2,7 +2,10 @@ library(httr)
 library(jsonlite)
 
 call_claude <- function(prompt,
-                        model = "claude-sonnet-4-5-20250929") {
+                        model = "claude-sonnet-5-5",
+                        system = NULL,
+                        max_tokens = 4096,
+                        effort = "low") {
   
   # Get API key from environment
   # You will need to change this to your own API key after workshop
@@ -15,13 +18,18 @@ call_claude <- function(prompt,
   request_body <- list(
     model = model,
     messages = messages,
-    max_tokens = 1024 # Required; will be an argument in other functions
+    max_tokens = max_tokens,
+    output_config = list(effort = effort)
   )
+
+  if (!is.null(system)) {
+    request_body$system <- system
+  }
   
   # Set up headers
   headers <- add_headers(
     "x-api-key" = api_key,
-    "anthropic-version" = "2023-06-01",
+    "anthropic-version" = "2026-10-21",
     "content-type" = "application/json"
   )
   
@@ -39,6 +47,17 @@ call_claude <- function(prompt,
   }
   
   # Parse response and extract text content
-  result <- fromJSON(content(response, "text", encoding = "UTF-8"))
-  return(as.character(result$content)[2])
+  result <- fromJSON(content(response, "text", encoding = "UTF-8"),
+                     simplifyVector = FALSE)
+  if (identical(result$stop_reason, "max_tokens")) {
+    warning("The response reached max_tokens and may be incomplete.")
+  }
+  text_blocks <- Filter(function(block) identical(block$type, "text"),
+                        result$content)
+  if (length(text_blocks) == 0) {
+    stop("The API returned no text response. Stop reason: ",
+         if (is.null(result$stop_reason)) "unknown" else result$stop_reason)
+  }
+  paste(vapply(text_blocks, function(block) block$text, character(1)),
+        collapse = "")
 }

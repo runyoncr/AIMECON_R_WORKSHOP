@@ -8,7 +8,7 @@ Download the notebook for this activity:
 Now it's time to practice a conversational interaction with an API.
 We won't be spending a lot of time on this, but I would be remiss if you didn't at least get to kick the tires on this functionality in the workshop.
 
-First you'll need to load the `ellmer` package and specify that we'll be using Claude Sonnet 5 for this activity:
+First you'll need to load the `ellmer` package and specify that we'll be using Claude Sonnet 5.5 for this activity:
 
 ```{r load ellmer, eval = FALSE}
 library(ellmer)
@@ -22,12 +22,13 @@ if (Sys.getenv("ANTHROPIC_API_KEY") == "") {
 }
 ```
 
-And let's specify that we'll be using Claude Sonnet 5 for this activity:
+And let's specify Claude Sonnet 5.5 with low reasoning effort and an output limit:
 
 ```{r start claude, eval = FALSE}
 chat <- chat_anthropic(
   system_prompt = "You explain things concisely, focusing on only the most significant parts of the response.",
-  model = "claude-sonnet-5")
+  model = "claude-sonnet-5-5",
+  params = params(reasoning_effort = "low", max_tokens = 4096))
 ```
 
 Now that our chat is loaded, let's start!
@@ -97,7 +98,8 @@ chat$set_turns(list()) # Resets the conversation
 
 chat <- chat_anthropic(
   system_prompt = "You are an assistant that likes to respond in rhymes.",
-  model = "claude-sonnet-5"
+  model = "claude-sonnet-5-5",
+  params = params(reasoning_effort = "low", max_tokens = 4096)
 )
 
 chat$chat("Briefly tell me the point of using a Rasch model.")
