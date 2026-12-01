@@ -89,17 +89,19 @@ We did this when trying to figure out what the masked word was in the previous s
 Certain words provided more information about what the masked word should be, so those words were given more attention in our task of determining the masked word.
 In the same way, a transformer’s self-attention layers learn to emphasize informative relationships and de-emphasize less useful information across the large corpus of training data.
 
-## Invisible Instructions {#sec-invisible}
+## Unseen System Prompts {#sec-invisible}
 
-When users interact with GPT-style models, much of what the model does is guided not just by the visible prompt but also by invisible instructions: unseen system-level instructions and internal policies that help steer responses. 
-These hidden layers of guidance are present in chat-based models generally, while newer “reasoning models” may add more elaborate guidance about how to allocate computation before producing a response.
+When users interact with GPT-style models, much of what the model does is guided not just by the visible prompt but also by unseen internal system-level instructions and policies that help steer responses. 
+These hidden layers of guidance are present in chat-based models generally, while current “reasoning models” may add more elaborate guidance about how to allocate computation before producing a response.
 However, some form of system-level instruction is present in essentially all chat-based models—these are part of the "guardrails" that providers have put into place to reduce the likelihood that harmful, illegal, or copyrighted content is produced by a model.
 
-Invisible instructions are system prompts or “pre-prompts” that define personality, role, tone, safety constraints, and response behavior. 
+These system prompts (or “pre-prompts”) are instructions that define personality, role, tone, safety constraints, and response behavior. 
 For example, even if you do not specify “Explain step-by-step,” the model may still internally follow instructions such as “Reason carefully before responding” or “List all relevant considerations.” 
 (This differs somewhat from early prompt engineering strategies, which found that models often improved their responses when the prompt included the phrase "think through this step-by-step".)
 These directives are built into the broader system surrounding the model and reinforced through alignment and fine-tuning [@ouyang2022training], making it possible for the model to exhibit apparent deliberation without explicitly showing its intermediate thought process.
+Many current reasoning model employ problem-solving strategies that were drawn from cognitive science and decision theory research, embedding structured approaches to reasoning within the model's internal processes.
 
-Understanding invisible instructions helps demystify why models sometimes refuse certain requests, produce surprisingly structured answers, or appear to “think ahead.” 
+
+Understanding unseen system instructions helps demystify why models sometimes refuse certain requests, produce surprisingly structured answers, or appear to “think ahead.” 
 They reflect the tuning process known as Reinforcement Learning from Human Feedback ([RLHF](https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback)), in which human evaluators reward responses that are thoughtful, safe, and helpful. 
 In reasoning models, invisible instructions have evolved into more nuanced meta-policies that guide how responses are generated, sometimes including internal intermediate reasoning or multi-pass evaluation before producing output.
