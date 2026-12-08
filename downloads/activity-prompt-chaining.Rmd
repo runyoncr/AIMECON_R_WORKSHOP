@@ -5,7 +5,7 @@ output: html_notebook
 
 ## Setup
 
-Run this chunk first to load required packages, set your API key, and define the shared helper functions used throughout this activity.
+Place `call_claude_JMU.R` beside this notebook and set your working directory to that folder. Then run this chunk to load required packages, set your API key, and define the shared helper functions used throughout this activity.
 
 ```{r setup}
 library(httr2)
@@ -17,7 +17,7 @@ if (Sys.getenv("ANTHROPIC_API_KEY") == "") {
   Sys.setenv(ANTHROPIC_API_KEY = rstudioapi::askForSecret("Anthropic API Key"))
 }
 
-source("call_claude_AIMECON26.R")
+source("call_claude_JMU.R")
 
 clean_json <- function(x) {
   x <- gsub("```[a-zA-Z]*\\n?", "", x)

@@ -5,7 +5,7 @@ output: html_notebook
 
 ## Setup
 
-Run this chunk first to load required packages, set your API key, load the essay data, and define the `call_claude()` function.
+Place `call_claude_JMU.R` beside this notebook and set your working directory to that folder. Then run this chunk to load required packages, set your API key, load the essay data, and define the `call_claude()` function.
 
 ```{r setup}
 library(dplyr)
@@ -18,7 +18,7 @@ if (Sys.getenv("ANTHROPIC_API_KEY") == "") {
 
 # Load student essay data and the workshop's canonical Anthropic helper
 load(url("https://raw.githubusercontent.com/runyoncr/AIMECON_R_WORKSHOP/main/data/student_essays.Rdata"))
-source("call_claude_AIMECON26.R")
+source("call_claude_JMU.R")
 ```
 
 ---

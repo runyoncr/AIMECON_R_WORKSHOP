@@ -19,10 +19,10 @@ if (Sys.getenv("ANTHROPIC_API_KEY") == "") {
   stop("Set ANTHROPIC_API_KEY in your R environment before launching the app.")
 }
 
-helper_paths <- c("call_claude_AIMECON26.R", "downloads/call_claude_AIMECON26.R")
+helper_paths <- c("call_claude_JMU.R", "downloads/call_claude_JMU.R")
 helper_path <- helper_paths[file.exists(helper_paths)][1L]
 if (is.na(helper_path)) {
-  stop("Place call_claude_AIMECON26.R beside sab_test.R and run the app from that folder.")
+  stop("Place call_claude_JMU.R beside sab_test.R and run the app from that folder.")
 }
 helper_env <- new.env()
 source(helper_path, local = helper_env)

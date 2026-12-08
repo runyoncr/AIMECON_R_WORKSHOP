@@ -5,6 +5,8 @@ Download the notebook for this activity:
   📥 Download `activity-iterative-prompt-development.Rmd`
 </a>
 
+If you download the notebook separately, also download [call_claude_JMU.R](downloads/call_claude_JMU.R) and place it beside the notebook.
+
 Now it's time to practice the first element of an LLM workflow: iterative prompt development.
 This is the process of developing and tweaking a prompt until it's ready to be implemented more widely in your workflow.
 One strategy we'll use here is **metaprompting**: asking an LLM to review and improve a prompt before that prompt is used for the real task.
@@ -82,7 +84,7 @@ if (Sys.getenv("ANTHROPIC_API_KEY") == "") {
      Sys.setenv(ANTHROPIC_API_KEY = rstudioapi::askForSecret("Anthropic API Key"))
 }
 
-source("downloads/call_claude_AIMECON26.R")
+source("downloads/call_claude_JMU.R")
 
 
 ```

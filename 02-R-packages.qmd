@@ -32,7 +32,7 @@ library(jsonlite)
 These commands normally complete without printing output.
 If R reports that a package is missing, install it in the R session you are using, then try loading it again.
 
-The workshop's [call_claude_AIMECON26.R helper](downloads/call_claude_AIMECON26.R) is an R script, not a package to install with `install.packages()`.
+The workshop's [call_claude_JMU.R helper](downloads/call_claude_JMU.R) is an R script, not a package to install with `install.packages()`.
 It defines `call_claude()` and uses `httr2` to communicate with Anthropic's API.
 
 ## Individual package details

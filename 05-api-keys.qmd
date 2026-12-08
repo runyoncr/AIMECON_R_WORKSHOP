@@ -54,7 +54,7 @@ Links to documentation for API keys:
 ### Calling the Model via API
 
 We used a very simple function to call an Anthropic Claude model [earlier](03-test-connect.qmd#sec-call-claude).
-The canonical helper is available in [call_claude_AIMECON26.R](downloads/call_claude_AIMECON26.R); source it below if you want to inspect or reuse it from this section.
+The canonical helper is available in [call_claude_JMU.R](downloads/call_claude_JMU.R); source it below if you want to inspect or reuse it from this section.
 
 One important thing to note is the `max_output_tokens` argument.
 I've set a fairly high default (`4096`, which is approximately 3000–3200 words). 
@@ -66,7 +66,7 @@ I learned this the hard way when trying to produce short text outputs with a hig
 You still get charged for those tokens, so be sure to test the number of tokens needed for both the expected output length and the selected reasoning effort to ensure that you get what you need.
 
 ```{r, eval = FALSE}
-source("downloads/call_claude_AIMECON26.R")
+source("downloads/call_claude_JMU.R")
 
 ```
 

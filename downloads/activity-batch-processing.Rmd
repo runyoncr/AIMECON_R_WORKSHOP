@@ -5,7 +5,7 @@ output: html_notebook
 
 ## Setup
 
-Run this chunk first. It loads the required packages, sets your API key, sources the canonical workshop helper, and loads the essay data for the activity.
+Place `call_claude_JMU.R` and `score_essay.R` beside this notebook, and set your working directory to that folder. Then run this chunk to load the packages, API key, helper, and essay data.
 
 ```{r setup}
 library(httr2)
@@ -20,8 +20,8 @@ if (Sys.getenv("ANTHROPIC_API_KEY") == "") {
   Sys.setenv(ANTHROPIC_API_KEY = rstudioapi::askForSecret("Anthropic API Key"))
 }
 
-source("downloads/call_claude_AIMECON26.R")
-source("downloads/score_essay.R")
+source("call_claude_JMU.R")
+source("score_essay.R")
 
 # Load student essay data
 load(url("https://raw.githubusercontent.com/runyoncr/AIMECON_R_WORKSHOP/main/data/student_essays.Rdata"))

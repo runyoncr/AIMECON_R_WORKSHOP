@@ -5,6 +5,7 @@ Download the notebook for this activity:
   📥 Download `activity-prompt-chaining.Rmd`
 </a>
 
+If you download the notebook separately, also download [call_claude_JMU.R](downloads/call_claude_JMU.R) and place it beside the notebook.
 
 This activity will allow you to practice developing a workflow that involves prompts at several stages.
 This workflow can be useful when you need to develop a large item pool with extensive construct coverage.
@@ -31,7 +32,7 @@ if (Sys.getenv("ANTHROPIC_API_KEY") == "") {
   Sys.setenv(ANTHROPIC_API_KEY = rstudioapi::askForSecret("Anthropic API Key"))
 }
 
-source("downloads/call_claude_AIMECON26.R")
+source("downloads/call_claude_JMU.R")
 
 # Download the science learning objectives
 load(url("https://raw.githubusercontent.com/runyoncr/AIMECON_R_WORKSHOP/main/data/science_los.Rdata"))

@@ -5,6 +5,8 @@ Download the notebook for this activity:
   📥 Download `activity-batch-processing.Rmd`
 </a>
 
+If you download the notebook separately, also download [call_claude_JMU.R](downloads/call_claude_JMU.R) and [score_essay.R](downloads/score_essay.R), and place both beside the notebook.
+
 Before running the examples below, source the workshop's canonical helper and confirm your Anthropic API key is available in the session. This activity reuses the same `call_claude()` interface described in the earlier connection chapter, rather than redefining a separate local version. We'll also reload the essays and function from the previous activity.
 
 ```{r, eval = FALSE}
@@ -17,7 +19,7 @@ if (Sys.getenv("ANTHROPIC_API_KEY") == "") {
   Sys.setenv(ANTHROPIC_API_KEY = rstudioapi::askForSecret("Anthropic API Key"))
 }
 
-source("downloads/call_claude_AIMECON26.R")
+source("downloads/call_claude_JMU.R")
 source("downloads/score_essay.R")
 
 # Download the data

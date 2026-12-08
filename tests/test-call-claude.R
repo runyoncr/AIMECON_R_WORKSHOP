@@ -68,7 +68,7 @@ print(officer::body_add_par(officer::read_docx(), "Document text"), target = doc
 
 httr2::with_mocked_responses(mock, {
   helper <- new.env(parent = globalenv())
-  sys.source("downloads/call_claude_AIMECON26.R", envir = helper)
+  sys.source("downloads/call_claude_JMU.R", envir = helper)
   check_result(function() helper$call_claude("Hello"))
   response <- make_response(list(text))
   helper$call_claude("Hello", system = "Be concise")
@@ -91,6 +91,30 @@ httr2::with_mocked_responses(mock, {
                     last_request$body$data$messages[[1]]$content[[1]]$text))
   }
 })
+
+check_download_bundle <- function() {
+  archive <- "downloads/workshop-notebooks.zip"
+  entries <- utils::unzip(archive, list = TRUE)$Name
+  files <- c("call_claude_JMU.R", "activity-batch-processing.Rmd",
+             "activity-iterative-prompt-development.Rmd",
+             "activity-prompt-chaining.Rmd", "sab_test.R", "score_essay.R")
+  stopifnot(all(files %in% entries), !("call_claude_AIMECON26.R" %in% entries))
+  unpacked <- tempfile()
+  dir.create(unpacked)
+  on.exit(unlink(unpacked, recursive = TRUE))
+  utils::unzip(archive, files = files, exdir = unpacked)
+  for (file in files) {
+    original <- readBin(file.path("downloads", file), "raw",
+                        n = file.info(file.path("downloads", file))$size)
+    bundled <- readBin(file.path(unpacked, file), "raw",
+                       n = file.info(file.path(unpacked, file))$size)
+    stopifnot(identical(original, bundled))
+  }
+  env <- new.env(parent = globalenv())
+  sys.source(file.path(unpacked, "call_claude_JMU.R"), envir = env)
+  stopifnot(is.function(env$call_claude))
+}
+check_download_bundle()
 
 legacy <- c("downloads/call_claude.R", "downloads/call_claude_NCME26.R",
             "AIMECON26_workshop_setup.Rmd", "NCME26_workshop_setup.Rmd",

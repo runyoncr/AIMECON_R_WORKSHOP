@@ -15,15 +15,14 @@ When using the API key in your workflow, you can skip this step by creating an .
 
 ## `call_claude` function {#sec-call-claude}
 
-You can download the following function by clicking the copy button (looks like a clipboard) in the code chunk displayed below.
-Alternatively, you can click the icon below:
+Download the function using the button below, and place the file in the `downloads` folder of your workshop project. Then run the code chunk to load it.
 
-<a href="downloads/call_claude_AIMECON26.R" download style="display: inline-block; padding: 10px 20px; background-color: #4A90E2; color: black; text-decoration: none; border-radius: 5px;">
-  📥 Download `call_claude_AIMECON26`
+<a href="downloads/call_claude_JMU.R" download style="display: inline-block; padding: 10px 20px; background-color: #4A90E2; color: black; text-decoration: none; border-radius: 5px;">
+  📥 Download `call_claude_JMU.R`
 </a>
 
 ```{r call_claude}
-source("downloads/call_claude_AIMECON26.R")
+source("downloads/call_claude_JMU.R")
 
 
 ```
