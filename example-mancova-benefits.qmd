@@ -1,0 +1,15 @@
+# Benefits of MANCOVA {#sec-example-mancova-benefits}
+
+**Multivariate analysis of covariance (MANCOVA)** compares groups on several continuous outcomes at once while adjusting for one or more covariates. For example, a study could compare instructional formats on reading and math scores while adjusting for students' pretest scores.
+
+## Why use MANCOVA?
+
+- **Ask one overall question about related outcomes.** MANCOVA tests whether groups differ on the outcomes' adjusted mean vector, using their relationships with one another. This can be more informative than treating each outcome as unrelated; separate univariate tests do not use the outcomes' shared covariance structure in the same way.
+- **Account for relevant baseline differences.** A covariate such as a pretest score can adjust group comparisons for participants' starting values. When a covariate predicts the outcomes, this adjustment may reduce unexplained variation and improve precision; the benefit is not guaranteed.
+- **Separate the overall result from outcome-specific follow-up questions.** A multivariate test can first assess whether groups differ across the outcome set. If it does, follow-up tests help identify which outcomes differ; those follow-ups may require adjustment for multiple testing.
+
+## When it is a good fit
+
+MANCOVA is most useful when the outcomes are meaningful together, the covariates have a clear rationale, and the sample supports estimating the multivariate model. The analysis relies on assumptions including independent observations, approximately linear relationships between covariates and outcomes, and similar covariate-outcome slopes across groups. Choose covariates based on the study design and subject-matter knowledge; adjusting for a variable measured after an intervention can change the question being answered. As with other adjusted comparisons, MANCOVA alone does not establish a causal effect.
+
+For further reading, see [UCLA's overview of MANOVA and multiple outcomes](https://stats.oarc.ucla.edu/spss/dae/one-way-manova/) and [CSUN lecture notes on MANOVA and MANCOVA](https://www.csun.edu/~ata20315/psy524/docs/Psy524%20Lecture%2010%20MANOVA1.pdf).

@@ -80,6 +80,7 @@ book:
         - example-linear-regression-interactions.qmd
         - example-statistical-suppression.qmd
         - example-rasch-model-assumptions.qmd
+        - example-mancova-benefits.qmd
         
     # - part: "Retired Pages"
     #   chapters: 
