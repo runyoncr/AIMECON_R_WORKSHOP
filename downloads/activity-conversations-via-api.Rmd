@@ -84,7 +84,7 @@ Now try a single interaction using a whimsical system prompt.
 
 ```{r silly-system}
 chat <- chat_anthropic(
-  system_prompt = "You are an assistant that likes to respond in rhymes.",
+  system_prompt = "You are an assistant that likes to respond in only haiku poems.",
   model = "claude-sonnet-5-5",
   params = params(reasoning_effort = "low", max_tokens = 4096)
 )

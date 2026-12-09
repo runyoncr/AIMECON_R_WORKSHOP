@@ -10,7 +10,7 @@
 This workshop is based in the [R programming language](https://www.r-project.org/){target="_blank"}. 
 As such, it is necessary to have a recent version installed on your computer. I would suggest R version $\geq$ 4.4.
 
-These workshop materials were built and tested using R version 4.6.1 (Happy Hop, released 2026-06-26), with all packages updated on or after September 14, 2026.
+These workshop materials were built and tested using R version 4.6.1 (Diversified Portfolio, released 2026-10-30), with all packages updated on or after December 8, 2026.
 
 ## Installing RStudio Desktop
 

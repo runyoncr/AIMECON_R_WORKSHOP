@@ -1,0 +1,2 @@
+{"node_id":"n_0001","data":[{"version":1,"role":"user","segments":[{"content":"What's the point of a Rasch model? Answer in one sentence.","content_type":"markdown"}]}]}
+{"node_id":"n_0002","data":[{"version":1,"role":"assistant","segments":[{"content":"A Rasch model estimates a person's latent ability and an item's difficulty on a single shared scale, based on the probability of a correct response depending only on the difference between the two, which allows for fair, interval-level measurement and comparison across people and test items.","content_type":"markdown"}]}]}
