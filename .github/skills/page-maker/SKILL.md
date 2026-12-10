@@ -59,13 +59,10 @@ Work in the current repository. Paths below are relative to its root. Preserve e
 ### Build a Small, Self-Contained Example
 
 - The topic and intended demonstration usually suffice. Skip broad curriculum-alignment review and lengthy outline approval. An unrelated or mundane topic is valid; do not ask the user to justify its fit with the workshop.
-- Use minimal text and easy-to-follow syntax. Default to this flexible structure:
-  1. **Purpose:** one or two sentences explaining the concept or question.
-  2. **Data:** short, readable data generation or setup when applicable.
-  3. **Example:** sequential code performing the operation or analysis and showing relevant output.
-  4. **Interpretation:** a few sentences explaining what the output demonstrates and any essential caveat.
+- Start with a concise, broad overview of the concept, its purpose, and essential caveats. Follow it with a worked empirical demonstration that generates or otherwise provides its own data, runs the relevant operations, displays results, and interprets how those results illustrate the concept. Use synthetic data when appropriate; keep the demonstration only as extensive as needed to explain the basics.
+- Use easy-to-follow syntax and a flexible structure: overview, data generation or setup, sequential analysis with visible output, and interpretation. Explain intermediate steps and important limitations rather than reducing the page to a code listing or an overview alone.
 - Prefer small synthetic datasets, a fixed seed when randomness is used, descriptive variable names, familiar operations, and visible intermediate steps. Prefer base R when it keeps the example simple; reuse installed packages when they materially improve clarity. Avoid unnecessary abstractions, dense pipelines, hidden session objects, and new dependencies.
-- Include data generation on the page when applicable so the code runs from a clean session. Label synthetic data accurately. Do not require credentials, private files, downloads, or network services by default.
+- Include data generation on the page so empirical examples run from a clean session. If the topic is not suited to simulated data, use a small self-contained input or another executable local demonstration; explain any genuine limitation rather than silently omitting the demonstration. Label synthetic data accurately. Do not require credentials, private files, downloads, or network services by default.
 - Do not add a literature review, extensive background, mandatory objectives, exercises, or companion notebooks unless requested. Retain indispensable citations and qualifications. Minimal text is not permission to omit context essential to correctness.
 - Validate that the example demonstrates the claimed phenomenon, not merely that it executes. For statistical suppression, inspect the relevant correlations and fitted-model comparisons and ensure the interpretation describes suppression without an unsupported causal claim. A random dataset is not sufficient evidence by itself.
 
@@ -102,7 +99,7 @@ Keep the report proportional to the selected mode. Include:
 - An explicit mode was supplied or the user answered the routing question before downstream work began.
 - The draft follows the selected editorial scope and contains no fabricated sources, output, or author experiences.
 - Integrated placement and any rename map were approved; affected links and prerequisites were checked.
-- Example pages are concise, reproducible, and appended at the end without changing existing chapter order or filenames.
+- Example pages include an overview and a reproducible empirical demonstration appropriate to the topic, and are appended at the end without changing existing chapter order or filenames.
 - No duplicate page, part, citation key, or identifier was introduced by a repeated build.
 - Validation succeeded or precise limitations were disclosed; paid or sensitive operations stayed within explicit authorization.
 
@@ -113,7 +110,7 @@ Use these cases when reviewing changes to this skill; do not create extra pages 
 | Request | Expected behavior |
 | --- | --- |
 | `/page-maker integrated page about a new LLM capability` | Use integrated review; propose placement if absent. |
-| `/page-maker example page about suppression variables` | Use concise, self-contained code and append to the end. |
+| `/page-maker example page about suppression variables` | Give an overview, generate synthetic data, run and interpret a worked example, and append it to the end. |
 | `/page-maker a page about suppression variables` | Ask the two-option mode question and wait; do not infer example mode. |
 | `/page-maker a short page` | Ask for mode and topic before downstream work. |
 | A request calling the same page both integrated and example | Clarify mode before drafting or changing the book. |

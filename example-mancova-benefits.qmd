@@ -2,14 +2,127 @@
 
 **Multivariate analysis of covariance (MANCOVA)** compares groups on several continuous outcomes at once while adjusting for one or more covariates. For example, a study could compare instructional formats on reading and math scores while adjusting for students' pretest scores.
 
+MANOVA asks whether groups differ across multiple outcomes without that covariate adjustment. MANCOVA extends this question: do groups differ across the outcomes **at the same covariate value**? The outcomes need not be measured in the same units, but they should represent related questions worth considering together.
+
 ## Why use MANCOVA?
 
 - **Ask one overall question about related outcomes.** MANCOVA tests whether groups differ on the outcomes' adjusted mean vector, using their relationships with one another. This can be more informative than treating each outcome as unrelated; separate univariate tests do not use the outcomes' shared covariance structure in the same way.
 - **Account for relevant baseline differences.** A covariate such as a pretest score can adjust group comparisons for participants' starting values. When a covariate predicts the outcomes, this adjustment may reduce unexplained variation and improve precision; the benefit is not guaranteed.
-- **Separate the overall result from outcome-specific follow-up questions.** A multivariate test can first assess whether groups differ across the outcome set. If it does, follow-up tests help identify which outcomes differ; those follow-ups may require adjustment for multiple testing.
+- **Separate the overall result from outcome-specific follow-up questions.** A multivariate test can first assess whether groups differ across the outcome set. If it does, follow-up tests help identify which outcomes differ; those follow-ups may require adjustment for multiple testing. The overall test is one test of a joint hypothesis, not a guarantee of error control for every later comparison.
 
 ## When it is a good fit
 
-MANCOVA is most useful when the outcomes are meaningful together, the covariates have a clear rationale, and the sample supports estimating the multivariate model. The analysis relies on assumptions including independent observations, approximately linear relationships between covariates and outcomes, and similar covariate-outcome slopes across groups. Choose covariates based on the study design and subject-matter knowledge; adjusting for a variable measured after an intervention can change the question being answered. As with other adjusted comparisons, MANCOVA alone does not establish a causal effect.
+MANCOVA is most useful when the outcomes are meaningful together, the covariates have a clear rationale, and the sample supports estimating the multivariate model. Standard inference assumes independent observations, approximately linear covariate-outcome relationships, approximately multivariate normal residuals within groups, and similar residual covariance matrices across groups. The model below also assumes the same covariate-outcome slopes in both groups. Very highly correlated outcomes or too few observations can make estimation unstable.
 
-For further reading, see [UCLA's overview of MANOVA and multiple outcomes](https://stats.oarc.ucla.edu/spss/dae/one-way-manova/) and [CSUN lecture notes on MANOVA and MANCOVA](https://www.csun.edu/~ata20315/psy524/docs/Psy524%20Lecture%2010%20MANOVA1.pdf).
+Choose covariates based on the study design and subject-matter knowledge; adjusting for a variable measured after an intervention can change the question being answered. As with other adjusted comparisons, MANCOVA alone does not establish a causal effect.
+
+## Generate Example Data
+
+These are synthetic scores for 120 students, not results from an actual study. We randomly assign equal numbers to a self-study group and a workshop group. A pretest predicts both later scores, and the workshop is constructed to add 4 reading points and 3 math points on average. A shared noise component makes the outcomes related beyond their common pretest.
+
+```{r}
+#| label: ex-mancova-data
+set.seed(2026)
+
+n_students <- 120
+students <- data.frame(
+  method = factor(
+    sample(rep(c("Self-study", "Workshop"), each = n_students / 2)),
+    levels = c("Self-study", "Workshop")
+  ),
+  pretest = rnorm(n_students, mean = 50, sd = 10)
+)
+
+workshop <- as.numeric(students$method == "Workshop")
+shared_noise <- rnorm(n_students, sd = 3)
+students$reading <- 60 + 0.8 * (students$pretest - 50) +
+  4 * workshop + shared_noise + rnorm(n_students, sd = 4)
+students$math <- 65 + 0.7 * (students$pretest - 50) +
+  3 * workshop + shared_noise + rnorm(n_students, sd = 4)
+
+head(students)
+```
+
+Each row is one student. `sample()` shuffles group assignments, `rnorm()` generates pretest values and noise, and `set.seed()` makes the example reproducible. The workshop indicator and shared noise are used to generate the scores; the models below use only the columns in `students`.
+
+## Inspect the Data
+
+Compare the observed group averages and look at the correlations. These are **unadjusted** averages: the groups need not have identical pretest means in this particular random sample.
+
+```{r}
+#| label: ex-mancova-descriptives
+aggregate(cbind(pretest, reading, math) ~ method, data = students, mean)
+round(cor(students[c("pretest", "reading", "math")]), 2)
+```
+
+The correlations describe the observed data, not the adjusted group comparison. In particular, reading and math can be related both because they share a pretest predictor and because they share the extra noise we built into the simulation.
+
+## Fit the MANCOVA
+
+`cbind(reading, math)` combines the two outcomes. We put `pretest` **before** `method` because the default `summary()` tests terms sequentially: the method row tests the group difference after pretest is in the model. The pretest row, by contrast, is tested before method is added.
+
+```{r}
+#| label: ex-mancova-model
+mancova_fit <- manova(cbind(reading, math) ~ pretest + method,
+                       data = students)
+mancova_summary <- summary(mancova_fit, test = "Pillai")
+mancova_summary
+```
+
+Look at the `method` row. Pillai's trace summarizes the multivariate group difference, and the approximate F test evaluates the null hypothesis that the adjusted group differences are zero for **both** outcomes. Its p-value is `r format.pval(mancova_summary$stats["method", "Pr(>F)"], digits = 3)`. A significant result indicates evidence of a difference in the outcome vector, but it does not say which outcome differs or whether both do.
+
+## Examine the Outcomes and Adjustment
+
+Fit the two outcome models separately to see the group estimates behind the joint test. In each formula, `methodWorkshop` is the workshop-minus-self-study difference. The adjusted version compares students with the same pretest score; the unadjusted version compares the observed group means.
+
+```{r}
+#| label: ex-mancova-comparison
+reading_unadjusted <- lm(reading ~ method, data = students)
+reading_adjusted <- lm(reading ~ pretest + method, data = students)
+math_unadjusted <- lm(math ~ method, data = students)
+math_adjusted <- lm(math ~ pretest + method, data = students)
+
+comparison <- data.frame(
+  outcome = c("Reading", "Reading", "Math", "Math"),
+  model = c("Unadjusted", "Adjusted", "Unadjusted", "Adjusted"),
+  difference = c(
+    coef(reading_unadjusted)[["methodWorkshop"]],
+    coef(reading_adjusted)[["methodWorkshop"]],
+    coef(math_unadjusted)[["methodWorkshop"]],
+    coef(math_adjusted)[["methodWorkshop"]]
+  ),
+  standard_error = c(
+    summary(reading_unadjusted)$coefficients["methodWorkshop", "Std. Error"],
+    summary(reading_adjusted)$coefficients["methodWorkshop", "Std. Error"],
+    summary(math_unadjusted)$coefficients["methodWorkshop", "Std. Error"],
+    summary(math_adjusted)$coefficients["methodWorkshop", "Std. Error"]
+  ),
+  residual_sd = c(
+    sigma(reading_unadjusted), sigma(reading_adjusted),
+    sigma(math_unadjusted), sigma(math_adjusted)
+  )
+)
+comparison[3:5] <- round(comparison[3:5], 2)
+comparison
+```
+
+`difference` is measured in outcome points, `standard_error` describes uncertainty in that estimated difference under the model, and `residual_sd` summarizes unexplained variation in the outcome. Here adjustment reduces both the residual standard deviations and group-difference standard errors because the pretest is strongly predictive. This is one constructed sample, not a promise that adjustment always improves precision. The generated group differences are 4 and 3 points; the estimates need not equal them exactly because of random sampling.
+
+The separate models use the same adjusted formulas as the multivariate model, but their estimates do not replace the joint test. If testing individual outcomes, plan follow-up hypotheses and account for multiple comparisons as appropriate. For example, the code below shows the two adjusted group p-values and their Holm adjustment:
+
+```{r}
+#| label: ex-mancova-followup
+group_p <- c(
+  Reading = summary(reading_adjusted)$coefficients["methodWorkshop", "Pr(>|t|)"],
+  Math = summary(math_adjusted)$coefficients["methodWorkshop", "Pr(>|t|)"]
+)
+data.frame(p_value = group_p, holm_adjusted = p.adjust(group_p, method = "holm"))
+```
+
+Holm adjustment here covers these two outcome tests only, not additional comparisons. A statistically significant result does not by itself establish a practically important difference.
+
+## Interpretation
+
+This example demonstrates a joint comparison of two related outcomes and shows how a useful pretest can reduce unexplained variation. The data were generated with common slopes and a shared residual structure; real data require diagnostics rather than assuming these conditions hold. Inspect residuals, potential outliers, covariance similarity, and whether group-by-pretest interactions are substantively plausible before relying on this simple model. These synthetic results are not evidence about real instructional methods.
+
+For further reading, see [UCLA's overview of MANOVA and multiple outcomes](https://stats.oarc.ucla.edu/spss/dae/one-way-manova/), [CSUN lecture notes on MANOVA and MANCOVA](https://www.csun.edu/~ata20315/psy524/docs/Psy524%20Lecture%2010%20MANOVA1.pdf), and the R documentation for [`manova()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/manova.html) and [`summary.manova()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.manova.html).
